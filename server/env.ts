@@ -38,10 +38,12 @@ if (env.NODE_ENV === "production" && env.AUTH_TEST_MODE) {
   process.exit(1);
 }
 
-const allowedOrigins = new Set<string>([new URL(env.DISCORD_REDIRECT_URI).origin]);
+const allowedOrigins = new Set<string>([
+  new URL(env.DISCORD_REDIRECT_URI).origin,
+  `http://localhost:${env.PORT}`,
+  `http://127.0.0.1:${env.PORT}`,
+]);
 if (env.NODE_ENV !== "production") {
-  allowedOrigins.add(`http://localhost:${env.PORT}`);
-  allowedOrigins.add(`http://127.0.0.1:${env.PORT}`);
   allowedOrigins.add("http://localhost:5173");
   allowedOrigins.add("http://127.0.0.1:5173");
 }
