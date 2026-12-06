@@ -6,6 +6,21 @@ A private, invite-only security findings and team coordination portal for a Disc
 
 ---
 
+## Preview
+
+### Landing Portal
+![Landing Portal](docs/media/landing-portal.png)
+
+### Vulnerability & Bug Disclosures Feed
+![Vulnerability & Bug Disclosures Feed](docs/media/findings-feed.png)
+
+### Video Walkthrough
+<video src="https://github.com/Zorax-Dev/SecOps-Team-Portal/raw/main/docs/media/demo-walkthrough.mp4" controls width="100%"></video>
+
+> If the inline player does not render in your browser, view or download the video directly: [demo-walkthrough.mp4](docs/media/demo-walkthrough.mp4)
+
+---
+
 ## Features
 
 - **Discord OAuth2 + PKCE Authentication**
