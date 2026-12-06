@@ -1,0 +1,103 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: "class",
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        background: "#000000",
+        surface: "#131313",
+        "surface-dim": "#131313",
+        "surface-bright": "#3a3939",
+        "surface-container-lowest": "#0a0a0a",
+        "surface-container-low": "#111111",
+        "surface-container": "#161616",
+        "surface-container-high": "#222222",
+        "surface-container-highest": "#2d2d2d",
+        "on-surface": "#EDEDED",
+        "on-surface-variant": "#c4c7c8",
+        outline: "#888888",
+        "outline-variant": "#444748",
+        primary: "#FFFFFF",
+        "on-primary": "#000000",
+        "primary-container": "#e2e2e2",
+        "primary-fixed": "#e2e2e2",
+        secondary: "#c7c6c6",
+        "on-secondary": "#111111",
+        "secondary-container": "#333333",
+        tertiary: "#FFFFFF",
+        error: "#ffb4ab",
+        "on-error": "#690005",
+        "error-container": "#93000a",
+        border: "rgba(255, 255, 255, 0.08)",
+        "border-active": "rgba(255, 255, 255, 0.22)",
+      },
+      borderRadius: {
+        DEFAULT: "0.5rem",
+        sm: "0.25rem",
+        md: "0.625rem", // 10px
+        lg: "0.875rem", // 14px
+        xl: "1rem",     // 16px
+        "2xl": "1.25rem", // 20px
+        full: "9999px",
+      },
+      spacing: {
+        "space-xs": "0.25rem",
+        "space-sm": "0.5rem",
+        "space-md": "1rem",
+        "space-lg": "1.5rem",
+        "space-xl": "2.5rem",
+        "space-2xl": "4rem",
+        gutter: "1.5rem",
+        "gutter-sm": "1rem",
+        margin: "2.5rem",
+        "margin-mobile": "1.25rem",
+      },
+      fontFamily: {
+        sans: ["Geist", "sans-serif"],
+        mono: ["'JetBrains Mono'", "monospace"],
+        serif: ["Newsreader", "serif"],
+        "code-sm": ["'JetBrains Mono'", "monospace"],
+        "headline-lg": ["Geist", "sans-serif"],
+        "headline-md": ["Geist", "sans-serif"],
+        "headline-sm": ["Geist", "sans-serif"],
+        "display-lg": ["Geist", "sans-serif"],
+        "label-md": ["Geist", "sans-serif"],
+        "label-sm": ["Geist", "sans-serif"],
+        "body-lg": ["Geist", "sans-serif"],
+        "body-md": ["Geist", "sans-serif"],
+        "body-sm": ["Geist", "sans-serif"],
+      },
+      fontSize: {
+        "display-lg": ["3.5rem", { lineHeight: "3.75rem", letterSpacing: "-0.04em", fontWeight: "600" }],
+        "display-lg-mobile": ["2.25rem", { lineHeight: "2.5rem", letterSpacing: "-0.03em", fontWeight: "600" }],
+        "headline-lg": ["2.25rem", { lineHeight: "2.5rem", letterSpacing: "-0.035em", fontWeight: "600" }],
+        "headline-md": ["1.5rem", { lineHeight: "1.875rem", letterSpacing: "-0.025em", fontWeight: "500" }],
+        "headline-sm": ["1.125rem", { lineHeight: "1.5rem", letterSpacing: "-0.02em", fontWeight: "500" }],
+        "body-lg": ["0.9375rem", { lineHeight: "1.5rem", letterSpacing: "-0.01em", fontWeight: "400" }],
+        "body-md": ["0.84375rem", { lineHeight: "1.375rem", letterSpacing: "0em", fontWeight: "400" }],
+        "body-sm": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.01em", fontWeight: "400" }],
+        "label-md": ["0.8125rem", { lineHeight: "1rem", letterSpacing: "0.01em", fontWeight: "500" }],
+        "label-sm": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.06em", fontWeight: "500" }],
+        "code-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "-0.02em", fontWeight: "400" }],
+      },
+      animation: {
+        marquee: "marquee 35s linear infinite",
+        "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        "border-beam": "border-beam var(--border-beam-duration, 5s) infinite linear var(--border-beam-delay, 0s)",
+      },
+      keyframes: {
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        "border-beam": {
+          "100%": {
+            "--border-beam-angle": "360deg",
+          },
+        },
+      },
+    },
+  },
+  plugins: [],
+};

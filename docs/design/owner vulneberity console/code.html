@@ -1,0 +1,542 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;background-color:#000000;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"primary-container":"#e2e2e2","inverse-surface":"#e5e2e1","secondary":"#c7c6c6","on-error":"#690005","on-error-container":"#ffdad6","error-container":"#93000a","outline":"#8e9192","on-primary":"#2f3131","primary-fixed":"#e2e2e2","background":"#131313","tertiary-fixed":"#e5e2e1","on-tertiary-container":"#656464","on-tertiary":"#313030","on-tertiary-fixed":"#1c1b1b","on-primary-container":"#636565","inverse-primary":"#5d5f5f","surface-container-high":"#2a2a2a","surface-container-highest":"#353534","surface-dim":"#131313","on-secondary":"#303031","on-surface-variant":"#c4c7c8","primary":"#ffffff","surface-container-low":"#1c1b1b","on-primary-fixed":"#1a1c1c","tertiary":"#ffffff","secondary-fixed":"#e3e2e2","surface-bright":"#3a3939","secondary-container":"#464747","tertiary-container":"#e5e2e1","outline-variant":"#444748","surface-variant":"#353534","on-primary-fixed-variant":"#454747","on-secondary-fixed":"#1b1c1c","surface-tint":"#c6c6c7","surface-container-lowest":"#0e0e0e","surface":"#131313","on-secondary-container":"#b5b5b5","on-surface":"#e5e2e1","on-tertiary-fixed-variant":"#474746","secondary-fixed-dim":"#c7c6c6","surface-container":"#201f1f","tertiary-fixed-dim":"#c8c6c5","error":"#ffb4ab","inverse-on-surface":"#313030","on-background":"#e5e2e1","primary-fixed-dim":"#c6c6c7","on-secondary-fixed-variant":"#464747"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-2xl":"4rem","space-lg":"1.5rem","space-xs":"0.25rem","space-xl":"2.5rem","gutter":"1.5rem","gutter-sm":"1rem","margin":"2.5rem","space-md":"1rem","space-sm":"0.5rem","margin-mobile":"1.25rem"},"fontFamily":{"headline-lg":["Geist"],"body-lg":["Geist"],"body-md":["Geist"],"headline-md":["Geist"],"display-lg-mobile":["Geist"],"display-lg":["Geist"],"headline-sm":["Geist"],"code-sm":["JetBrains Mono"],"label-md":["Geist"],"label-sm":["Geist"],"headline-lg-mobile":["Geist"],"body-sm":["Geist"]},"fontSize":{"headline-lg":["2.25rem",{"lineHeight":"2.5rem","letterSpacing":"-0.035em","fontWeight":"600"}],"body-lg":["0.9375rem",{"lineHeight":"1.5rem","letterSpacing":"-0.01em","fontWeight":"400"}],"body-md":["0.84375rem",{"lineHeight":"1.375rem","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["1.5rem",{"lineHeight":"1.875rem","letterSpacing":"-0.025em","fontWeight":"500"}],"display-lg-mobile":["2.25rem",{"lineHeight":"2.5rem","letterSpacing":"-0.03em","fontWeight":"600"}],"display-lg":["3.5rem",{"lineHeight":"3.75rem","letterSpacing":"-0.04em","fontWeight":"600"}],"headline-sm":["1.125rem",{"lineHeight":"1.5rem","letterSpacing":"-0.02em","fontWeight":"500"}],"code-sm":["0.75rem",{"lineHeight":"1rem","letterSpacing":"-0.02em","fontWeight":"400"}],"label-md":["0.8125rem",{"lineHeight":"1rem","letterSpacing":"0.01em","fontWeight":"500"}],"label-sm":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.06em","fontWeight":"500"}],"headline-lg-mobile":["1.75rem",{"lineHeight":"2rem","letterSpacing":"-0.025em","fontWeight":"600"}],"body-sm":["0.75rem",{"lineHeight":"1.125rem","letterSpacing":"0.01em","fontWeight":"400"}]}}}};</script></head><body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md min-h-screen relative overflow-x-hidden selection:bg-primary selection:text-on-primary"><div class="pointer-events-none fixed -top-40 -right-40 w-[640px] h-[640px] rounded-full bg-white/[0.04] blur-[150px] z-0"></div><aside class="fixed left-3 top-3 bottom-3 w-[220px] z-50 bg-[#121212]/80 backdrop-blur-2xl rounded-2xl p-space-sm flex flex-col justify-between shadow-[0_20px_40px_-15px_rgba(0,0,0,0.85)] border border-white/[0.08]"><div class="flex flex-col gap-space-md"><div class="flex items-center justify-between px-space-xs pt-space-xs"><div class="flex items-center gap-space-sm overflow-hidden"><img alt="Atelier Monogram Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UsyaEc6gEPoV3ka_7rV45ufOYkYB00lhW1wz7I2obtLyE3-unBNUi1x1YgJL_J9Pru3PIiCtIiGLaOu2kgoIKKlRO2KkVzQMvIX9vplcTQFhxpHfKXciTHrHt2yOdzWlJPgUh0lTyx7BS0GIAfqTH5z1nbpLntDhW6F2NtxTg_II78p2OCsQY1uX81DMgrVdf3umEowH8QDX-tWikYzti1hu5B_Qpg5c0jPlI93KJnVCazBTofY8z7vXsx"><span class="font-label-md text-label-md tracking-tight uppercase text-primary truncate">SecOps Guild</span></div><a class="w-7 h-7 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-white/[0.06] transition-colors" data-path="thread" href="#"><span class="material-symbols-outlined text-[18px]">dock_to_left</span></a></div><nav class="flex flex-col gap-space-xs mt-space-xs" data-active-classes="bg-primary text-on-primary font-medium rounded-lg"><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all font-label-md text-label-md" data-path="disclosures" href="#"><span>Disclosures</span></a><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all font-label-md text-label-md" data-path="targets" href="#"><span>Target Database</span></a><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all font-label-md text-label-md" data-path="war-room" href="#"><span>War Room / Chat</span></a><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all font-label-md text-label-md" data-path="profile" href="#"><span>Researcher Profile</span></a><a aria-current="page" class="flex items-center px-space-sm py-2 transition-all bg-primary text-on-primary font-medium rounded-lg" data-path="console" href="#"><span>Lead Console</span></a></nav></div><div class="flex flex-col gap-space-xs border-t border-white/[0.06] pt-space-sm"><div class="flex items-center justify-between p-space-xs rounded-xl bg-surface-container-low/50"><div class="flex items-center gap-space-xs overflow-hidden"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0"><span class="font-label-sm text-label-sm text-on-surface truncate">kane.eth</span><span class="font-code-sm text-code-sm text-outline truncate">Vulnerability Lead</span></div></div><a class="w-7 h-7 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-white/[0.06] transition-colors" data-path="landing" href="#"><span class="material-symbols-outlined text-[16px]">logout</span></a></div></div></aside><div class="pl-[244px] min-h-screen"><header class="fixed top-0 left-[244px] right-0 h-16 z-40 bg-surface-container-lowest/80 backdrop-blur-xl flex items-center justify-between px-margin"><div class="flex items-center gap-space-md"><img alt="Atelier Monogram Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UsyaEc6gEPoV3ka_7rV45ufOYkYB00lhW1wz7I2obtLyE3-unBNUi1x1YgJL_J9Pru3PIiCtIiGLaOu2kgoIKKlRO2KkVzQMvIX9vplcTQFhxpHfKXciTHrHt2yOdzWlJPgUh0lTyx7BS0GIAfqTH5z1nbpLntDhW6F2NtxTg_II78p2OCsQY1uX81DMgrVdf3umEowH8QDX-tWikYzti1hu5B_Qpg5c0jPlI93KJnVCazBTofY8z7vXsx"><span class="font-label-md text-label-md uppercase tracking-wider text-outline">Sovereign Terminal</span></div><div class="flex items-center gap-space-md"><nav class="flex items-center gap-space-lg" data-active-classes="text-primary font-medium"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="disclosures" href="#">Disclosures</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="targets" href="#">Targets</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="war-room" href="#">War Room</a><a aria-current="page" class="transition-colors text-primary font-medium" data-path="console" href="#">Console</a></nav><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 px-margin pb-space-2xl"><div class="flex flex-col w-full">
+<!-- Micro Atmospheric Noise & Subdued Top Horizon Glow -->
+<div class="relative w-full flex flex-col gap-space-xl">
+<!-- Top Action Scrim & Console Identification Header -->
+<div class="relative flex flex-col md:flex-row md:items-end justify-between gap-space-lg pt-space-xs pb-space-sm">
+<div class="flex flex-col gap-space-xs max-w-2xl">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-code-sm text-code-sm uppercase tracking-wider">
+            AUTHORITY TIER // ROOT-0
+          </span>
+<span class="text-outline text-code-sm font-code-sm">•</span>
+<span class="font-code-sm text-code-sm text-outline tracking-tight">NODE 0x4F92B</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg tracking-tight text-primary">
+          Security Operations &amp; Triage Console
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Owner authority • Live monitoring of third-party target databases and verified vulnerability queue.
+        </p>
+</div>
+<!-- Action Cluster -->
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="flex items-center gap-space-xs px-3 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">tune</span>
+<span>Target Policies</span>
+</button>
+<button class="flex items-center gap-space-xs px-3 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md transition-transform active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[16px]">add_moderator</span>
+<span>Register External DB</span>
+</button>
+</div>
+</div>
+<!-- Top KPI Grid: Monochromatic Minimal Depth -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between min-h-[148px] shadow-sm hover:bg-surface-container transition-colors relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Logged Vulnerabilities</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">shield</span>
+</div>
+<div class="flex flex-col mt-space-md">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg leading-none tracking-tight text-primary">142</span>
+<span class="font-code-sm text-code-sm text-outline">TTL</span>
+</div>
+<div class="flex items-center gap-space-sm mt-space-xs">
+<span class="font-code-sm text-code-sm text-primary">34 Active</span>
+<span class="text-outline-variant font-code-sm text-code-sm">/</span>
+<span class="font-code-sm text-code-sm text-outline">98 Remediated</span>
+</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between min-h-[148px] shadow-sm hover:bg-surface-container transition-colors relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">External Target DBs</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">database</span>
+</div>
+<div class="flex flex-col mt-space-md">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg leading-none tracking-tight text-primary">19</span>
+<span class="font-code-sm text-code-sm text-outline">Systems</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline truncate mt-space-xs">
+            Postgres • Mongo • Redis • ClickHouse
+          </span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between min-h-[148px] shadow-sm hover:bg-surface-container transition-colors relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Critical / Zero-Day</span>
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+</div>
+<div class="flex flex-col mt-space-md">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg leading-none tracking-tight text-primary">04</span>
+<span class="font-code-sm text-code-sm text-outline">Unresolved</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant mt-space-xs">
+            Direct escalation ready
+          </span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between min-h-[148px] shadow-sm hover:bg-surface-container transition-colors relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Guild Verification SLA</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">timer</span>
+</div>
+<div class="flex flex-col mt-space-md">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg leading-none tracking-tight text-primary">42m</span>
+<span class="font-code-sm text-code-sm text-outline">Average</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden mt-space-xs">
+<div class="bg-primary h-full w-[84%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 01: Pending Triage & Approval -->
+<div class="flex flex-col gap-space-md mt-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-1.5 h-4 bg-primary rounded-full"></div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Pending Triage &amp; Sign-off</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-code-sm text-code-sm">3 Awaiting Action</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Moderation Table Surface -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-md">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-md px-space-lg">Vulnerability Title</th>
+<th class="py-space-md px-space-md">Target DB System</th>
+<th class="py-space-md px-space-md">Submitter</th>
+<th class="py-space-md px-space-md">Severity</th>
+<th class="py-space-md px-space-md">Payload / PoC</th>
+<th class="py-space-md px-space-lg text-right">Triage Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 font-body-sm text-body-sm">
+<!-- Item 01 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary group-hover:underline cursor-pointer">Oracle DB TNS Listener Poisoning</span>
+<span class="font-code-sm text-code-sm text-outline mt-0.5">CVE-2024-8812 • Blind Packet Injection</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="font-body-md text-body-md text-on-surface">Oracle 19c Enterprise</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline block">db-tns.core-prod.internal</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-code-sm text-code-sm font-medium">
+                      0x
+                    </div>
+<span class="font-label-md text-label-md text-on-surface">0xVortex</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-highest text-primary font-code-sm text-code-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    CRITICAL 9.6
+                  </span>
+</td>
+<td class="py-space-md px-space-md">
+<a class="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-code-sm text-code-sm" href="#">
+<span class="material-symbols-outlined text-[15px]">terminal</span>
+<span>poc_raw.bin</span>
+</a>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="inline-flex items-center gap-space-xs justify-end">
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary hover:bg-on-surface font-label-md text-label-md transition-colors" type="button">
+                      Approve
+                    </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors" type="button">
+                      Clarify
+                    </button>
+<button class="p-1 rounded text-outline hover:text-primary transition-colors" title="Reject Report" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Item 02 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary group-hover:underline cursor-pointer">Snowflake External Stage Exfiltration</span>
+<span class="font-code-sm text-code-sm text-outline mt-0.5">S3 IAM Delegated Trust Bypass</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="font-body-md text-body-md text-on-surface">Snowflake Data Warehouse</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline block">eu-central-1.snowflakecomputing.com</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-code-sm text-code-sm font-medium">
+                      ny
+                    </div>
+<span class="font-label-md text-label-md text-on-surface">nyx_core</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-highest text-secondary font-code-sm text-code-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    HIGH 8.4
+                  </span>
+</td>
+<td class="py-space-md px-space-md">
+<a class="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-code-sm text-code-sm" href="#">
+<span class="material-symbols-outlined text-[15px]">attach_file</span>
+<span>iam_dump.json</span>
+</a>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="inline-flex items-center gap-space-xs justify-end">
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary hover:bg-on-surface font-label-md text-label-md transition-colors" type="button">
+                      Approve
+                    </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors" type="button">
+                      Clarify
+                    </button>
+<button class="p-1 rounded text-outline hover:text-primary transition-colors" title="Reject Report" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Item 03 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary group-hover:underline cursor-pointer">Cassandra 4.x CQL Injection via Keyspace Arg</span>
+<span class="font-code-sm text-code-sm text-outline mt-0.5">Custom UDF Bytecode Reflection</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="font-body-md text-body-md text-on-surface">Apache Cassandra Mesh</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline block">10.110.42.14:9042</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-code-sm text-code-sm font-medium">
+                      ze
+                    </div>
+<span class="font-label-md text-label-md text-on-surface">zerocool</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-highest text-secondary font-code-sm text-code-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    HIGH 7.8
+                  </span>
+</td>
+<td class="py-space-md px-space-md">
+<a class="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-code-sm text-code-sm" href="#">
+<span class="material-symbols-outlined text-[15px]">code</span>
+<span>udf_exploit.py</span>
+</a>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="inline-flex items-center gap-space-xs justify-end">
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary hover:bg-on-surface font-label-md text-label-md transition-colors" type="button">
+                      Approve
+                    </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors" type="button">
+                      Clarify
+                    </button>
+<button class="p-1 rounded text-outline hover:text-primary transition-colors" title="Reject Report" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Dual Asymmetric Stage: Section 02 & Section 03 -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-xl mt-space-sm">
+<!-- Section 02: Monitored External Target Databases (7 cols) -->
+<div class="xl:col-span-7 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-1.5 h-4 bg-primary rounded-full"></div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Monitored External Target Databases</h2>
+</div>
+<span class="font-code-sm text-code-sm text-outline">AUDIT FREQ // REALTIME</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- DB Card 1 -->
+<div class="bg-surface-container-low p-space-md rounded-xl hover:bg-surface-container transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h3 class="font-label-md text-label-md text-primary">Fintech Partner PostgreSQL Cluster</h3>
+<span class="font-code-sm text-code-sm text-outline">#POSTGRES-01</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-code-sm text-code-sm text-on-surface-variant">10.240.*.* / rds.amazonaws.com</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-outline">Lead: @kane.eth</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-lg shrink-0">
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Disclosed</span>
+<span class="font-code-sm text-code-sm text-primary">07 Active</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-highest text-primary font-code-sm text-code-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+                HIGH RISK
+              </div>
+</div>
+</div>
+<!-- DB Card 2 -->
+<div class="bg-surface-container-low p-space-md rounded-xl hover:bg-surface-container transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">speed</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h3 class="font-label-md text-label-md text-primary">AdTech ClickHouse Warehouse</h3>
+<span class="font-code-sm text-code-sm text-outline">#CLICK-EU</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-code-sm text-code-sm text-on-surface-variant">192.168.12.* / ch.fra-01.adtech.io</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-outline">Lead: @cipher</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-lg shrink-0">
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Disclosed</span>
+<span class="font-code-sm text-code-sm text-primary">02 Active</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-highest text-secondary font-code-sm text-code-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                MEDIUM
+              </div>
+</div>
+</div>
+<!-- DB Card 3 -->
+<div class="bg-surface-container-low p-space-md rounded-xl hover:bg-surface-container transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">memory</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h3 class="font-label-md text-label-md text-primary">Healthcare Microservice Redis Mesh</h3>
+<span class="font-code-sm text-code-sm text-outline">#REDIS-PHI</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-code-sm text-code-sm text-on-surface-variant">172.16.*.* / cache-int.healthnet.internal</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-outline">Lead: @nyx_core</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-lg shrink-0">
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Disclosed</span>
+<span class="font-code-sm text-code-sm text-outline">00 Active</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-outline font-code-sm text-code-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                CLEAN
+              </div>
+</div>
+</div>
+<!-- DB Card 4 -->
+<div class="bg-surface-container-low p-space-md rounded-xl hover:bg-surface-container transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">cloud_sync</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h3 class="font-label-md text-label-md text-primary">AWS Aurora Multi-Region Ledger</h3>
+<span class="font-code-sm text-code-sm text-outline">#AURORA-GLOBAL</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-code-sm text-code-sm text-on-surface-variant">aurora-cluster.us-east-1.rds.amazonaws.com</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-outline">Lead: @0xVortex</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-lg shrink-0">
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Disclosed</span>
+<span class="font-code-sm text-code-sm text-secondary">04 Active</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-highest text-secondary font-code-sm text-code-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                MEDIUM
+              </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 03: Accredited Security Researchers (5 cols) -->
+<div class="xl:col-span-5 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-1.5 h-4 bg-primary rounded-full"></div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Accredited Researchers</h2>
+</div>
+<button class="font-label-md text-label-md text-outline hover:text-primary transition-colors" type="button">
+            View Guild Roster
+          </button>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-sm shadow-md">
+<!-- Researcher Row 1 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover grayscale brightness-90 contrast-125" data-alt="Monochromatic studio high-fashion portrait of a researcher in minimalist black cyber attire against deep shadow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz1sQ72mI-wDFPNtTuG8429RgkwHiyjEkwa3gyhz78XQq8wMVKqz1oljjDi957-lZCY8xR7lWP4UBb4kHTlye31nMoupX5r2lt3caOPTW4WC0xA77qKugTviCGDF8eKqq1KMR5oUZG1RlgB9udGqJz4gQbC7DGWbX1Bco7_FP9JbLC1j6HkaabDfwfmMi7-wfSHlRaiKoaEIaGKIJ1-zm_EluXWaLkSDdcdjzEosrk2G-NORMHr8xCfA">
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-primary ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-primary">0xVortex</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high font-code-sm text-code-sm text-secondary">L-4</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline">vortex#0001 • Top Contributor</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-code-sm text-code-sm text-primary font-medium">$44,500 USDC</span>
+<span class="font-body-sm text-body-sm text-outline">19 Bugs Verified</span>
+</div>
+</div>
+<!-- Researcher Row 2 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover grayscale brightness-90 contrast-125" data-alt="Minimalist monochromatic cybernetic profile portrait of an engineering lead in diffused low-key monochrome lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOELeDbhO17fR1JSfT__Peb7oR8gJkafpcX7nY_RNkChCxzRtNRZUvPvodZPFMU11Q4lGpYi3oAouQFPY3SHwnNlbQgbPGRR6ypLKv_lQlFW8Opl5jJHoUMCZz5u_juVXVb1BdRMsa0Y9dGZog469BUbCXhAfSRoySNcoT5wJnYdnEwiIkWxK5UL3mwOIVDGD_aLEVYAKg7Huohqrmji_CaPhbNIhFLhKCBZ1ttrTYpc_sQhM1LMcAxA">
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-primary ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-primary">nyx_core</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high font-code-sm text-code-sm text-secondary">L-3</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline">nyx#8921 • Cloud Exploitation</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-code-sm text-code-sm text-primary font-medium">$28,000 USDC</span>
+<span class="font-body-sm text-body-sm text-outline">12 Bugs Verified</span>
+</div>
+</div>
+<!-- Researcher Row 3 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover grayscale brightness-90 contrast-125" data-alt="Avant-garde monochrome architectural portrait of an engineering architect with harsh cinematic spotlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN4oOAnvcG0T1JFu3y3ARZdSxM8qwHigl8vN9PS5m72AViJS51-LkRNJGPICgomy3hrhVYUPHeWTn9uFWr22b_gdBOxzMy0-XcqNJx6xUa3cMH3_L11v6orSWzfLPUbpO2Eg1mOGON7yjwXMFFqjAPCpuWP_r-2g_Zznb6bm1HmdB9N9A9_PYIbtLsVc5e0K7d7d30xalzo0xrHL7URkGkBOKPD0TCKjOxotshWWd6WTWJKX0Tgck1sg">
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-outline ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-primary">cipher</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high font-code-sm text-code-sm text-secondary">L-3</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline">cipher.eth • Query Injection</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-code-sm text-code-sm text-primary font-medium">$19,250 USDC</span>
+<span class="font-body-sm text-body-sm text-outline">08 Bugs Verified</span>
+</div>
+</div>
+<!-- Researcher Row 4 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center font-code-sm text-code-sm text-primary font-medium">
+                  ZC
+                </div>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-primary ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-primary">zerocool</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high font-code-sm text-code-sm text-secondary">L-2</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline">zc_recon#1337 • Storage Specialist</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-code-sm text-code-sm text-primary font-medium">$11,800 USDC</span>
+<span class="font-body-sm text-body-sm text-outline">05 Bugs Verified</span>
+</div>
+</div>
+<!-- Clearance Sign-off Box -->
+<div class="mt-space-xs p-space-md rounded-lg bg-surface-container-highest flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Clearance Authority</span>
+<span class="font-body-sm text-body-sm text-on-surface">Auto-escalation &amp; Direct Vendor Comms</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">verified_user</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Telemetry / Terminal Status Strip -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-code-sm text-code-sm uppercase text-primary tracking-wider">SOCKET CONNECTED</span>
+</div>
+<span class="text-outline font-code-sm text-code-sm">•</span>
+<span class="font-code-sm text-code-sm text-outline truncate">
+          STREAM: wss://ops.secopsguild.internal/feed/lead-stream-441
+        </span>
+</div>
+<div class="flex items-center gap-space-lg font-code-sm text-code-sm text-outline">
+<span>MEM 18.2%</span>
+<span>LATENCY 14ms</span>
+<span class="text-primary font-medium">ENCRYPTION ACTIVE // ED25519</span>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

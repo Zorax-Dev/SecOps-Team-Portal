@@ -1,0 +1,93 @@
+# ============ AI / agent tooling (never commit) ============
+.agents/
+.agent/
+.claude/
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.codex/
+.gemini/
+.continue/
+.aider*
+.roo/
+.cline/
+.copilot/
+.github/copilot-instructions.md
+.mcp.json
+mcp.json
+AGENTS.md
+agents.md
+agent.md
+CLAUDE.md
+GEMINI.md
+SKILL.md
+skill.md
+skills.md
+*.skill.md
+skill.json
+skills.json
+skills-lock.json
+.ai/
+ai-notes/
+ai-*.md
+*-ai.md
+graphify-out/
+check-errors.sh
+test-audit.sh
+test-verify.sh
+
+# ============ Secrets ============
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# ============ Dependencies ============
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+
+# ============ Build output ============
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# ============ Tests / coverage ============
+coverage/
+playwright-report/
+test-results/
+
+# ============ Logs ============
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# ============ Local data / uploads ============
+uploads/
+.local-storage/
+.local-db/
+*.sqlite
+*.db
+pgdata/
+
+# ============ OS / editor ============
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# ============ Misc ============
+.vercel/
+.turbo/
+skills-lock.json

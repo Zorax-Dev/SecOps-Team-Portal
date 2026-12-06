@@ -1,0 +1,318 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  OWNER
+  MEMBER
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  REJECTED
+}
+
+enum Visibility {
+  PRIVATE
+  TEAM
+}
+
+enum FindingStatus {
+  NEW
+  NEEDS_INFO
+  TRIAGED
+  CONFIRMED
+  FIXED
+  CLOSED
+  DUPLICATE
+  REJECTED
+}
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum TargetType {
+  DATABASE
+  WEB_APP
+  API
+  SERVER
+  OTHER
+}
+
+enum VulnType {
+  EXPOSED_DATABASE
+  SQL_INJECTION
+  AUTH_BYPASS
+  IDOR
+  DATA_EXPOSURE
+  MISCONFIGURATION
+  XSS
+  LOGIC_BUG
+  OTHER
+}
+
+model User {
+  id            String     @id @default(cuid())
+  discordId     String     @unique
+  username      String
+  discriminator String?    @default("0")
+  avatar        String?
+  role          Role       @default(MEMBER)
+  status        UserStatus @default(PENDING)
+  isOwner       Boolean    @default(false)
+  deletedAt     DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  profile       Profile?
+  sessions      Session[]
+  findings      Finding[]
+  comments      FindingComment[]
+  events        FindingEvent[]
+  attachments   Attachment[]
+  messages      Message[]
+  reactions     Reaction[]
+  subscriptions Subscription[]
+  notifications Notification[]
+  announcements Announcement[]
+  auditLogs     AuditLog[]
+
+  @@index([discordId])
+  @@index([status])
+  @@index([role])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ip        String?
+  userAgent String?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tokenHash])
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Profile {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bio             String?
+  timezone        String   @default("UTC")
+  links           String?
+  privacySettings String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Finding {
+  id                         String        @id @default(cuid())
+  ref                        String        @unique
+  reporterId                 String
+  reporter                   User          @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  title                      String
+  target                     String
+  targetType                 TargetType
+  affectedAsset              String
+  vulnType                   VulnType
+  suggestedSeverity          Severity
+  severity                   Severity?
+  status                     FindingStatus @default(NEW)
+  visibility                 Visibility    @default(PRIVATE)
+  summary                    String
+  stepsToReproduceEncrypted   String
+  impactEncrypted            String
+  suggestedFixEncrypted      String?
+  tags                       String?
+  deletedAt                  DateTime?
+  createdAt                  DateTime      @default(now())
+  updatedAt                  DateTime      @updatedAt
+
+  comments    FindingComment[]
+  events      FindingEvent[]
+  attachments Attachment[]
+
+  @@index([ref])
+  @@index([reporterId])
+  @@index([status])
+  @@index([severity])
+  @@index([visibility])
+  @@index([createdAt])
+}
+
+model FindingComment {
+  id            String    @id @default(cuid())
+  findingId     String
+  finding       Finding   @relation(fields: [findingId], references: [id], onDelete: Cascade)
+  authorId      String
+  author        User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  bodyEncrypted String
+  deletedAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([findingId])
+  @@index([authorId])
+}
+
+model FindingEvent {
+  id        String   @id @default(cuid())
+  findingId String
+  finding   Finding  @relation(fields: [findingId], references: [id], onDelete: Cascade)
+  actorId   String
+  actor     User     @relation(fields: [actorId], references: [id], onDelete: Cascade)
+  type      String
+  fromValue String?
+  toValue   String?
+  comment   String?
+  createdAt DateTime @default(now())
+
+  @@index([findingId])
+  @@index([actorId])
+  @@index([createdAt])
+}
+
+model Attachment {
+  id         String    @id @default(cuid())
+  findingId  String?
+  finding    Finding?  @relation(fields: [findingId], references: [id], onDelete: Cascade)
+  uploaderId String
+  uploader   User      @relation(fields: [uploaderId], references: [id], onDelete: Cascade)
+  fileName   String
+  storedKey  String    @unique
+  mimeType   String
+  fileSize   Int
+  altText    String?
+  deletedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([findingId])
+  @@index([uploaderId])
+}
+
+model Channel {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  name            String
+  topic           String?
+  isArchived      Boolean   @default(false)
+  slowModeSeconds Int       @default(0)
+  deletedAt       DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  messages Message[]
+
+  @@index([slug])
+}
+
+model Message {
+  id            String    @id @default(cuid())
+  channelId     String
+  channel       Channel   @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  authorId      String
+  author        User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  content       String
+  attachmentUrl String?
+  deletedAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  reactions Reaction[]
+
+  @@index([channelId])
+  @@index([authorId])
+  @@index([createdAt])
+}
+
+model Reaction {
+  id        String   @id @default(cuid())
+  messageId String
+  message   Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  emoji     String
+  createdAt DateTime @default(now())
+
+  @@unique([messageId, userId, emoji])
+  @@index([messageId])
+  @@index([userId])
+}
+
+model Subscription {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  findingId String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, findingId])
+  @@index([userId])
+  @@index([findingId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([isRead])
+  @@index([createdAt])
+}
+
+model Announcement {
+  id        String    @id @default(cuid())
+  authorId  String
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  title     String
+  content   String
+  pinned    Boolean   @default(false)
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([authorId])
+  @@index([pinned])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action     String
+  resource   String
+  resourceId String?
+  ip         String?
+  details    String?
+  createdAt  DateTime @default(now())
+
+  @@index([actorId])
+  @@index([action])
+  @@index([resource])
+  @@index([createdAt])
+}
