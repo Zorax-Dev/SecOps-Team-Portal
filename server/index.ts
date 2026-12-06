@@ -49,6 +49,7 @@ app.use(
 );
 
 // Security Headers (AGENTS.md §7)
+const isHttpsOrigin = new URL(env.DISCORD_REDIRECT_URI).protocol === "https:";
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -61,8 +62,10 @@ app.use(
         workerSrc: ["'self'", "blob:"],
         frameAncestors: ["'none'"],
         objectSrc: ["'none'"],
+        upgradeInsecureRequests: isHttpsOrigin ? [] : null,
       },
     },
+    hsts: isHttpsOrigin,
     crossOriginOpenerPolicy: { policy: "same-origin" },
     referrerPolicy: { policy: "strict-origin-when-cross-origin" },
   })

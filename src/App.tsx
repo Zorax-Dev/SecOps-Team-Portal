@@ -24,9 +24,36 @@ const queryClient = new QueryClient({
   },
 });
 
+class AppErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { error: Error | null }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="min-h-screen bg-black text-white flex items-center justify-center p-6 font-mono">
+          <div className="max-w-lg border border-white/15 bg-neutral-950 rounded-xl p-6 space-y-3">
+            <h1 className="text-sm uppercase tracking-widest text-red-400">Runtime Error</h1>
+            <p className="text-xs text-neutral-300 break-words">{this.state.error.message}</p>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export const App: React.FC = () => {
   return (
-    <QueryClientProvider client={queryClient}>
+    <AppErrorBoundary>
+      <QueryClientProvider client={queryClient}>
       <EffectsProvider>
         <AuthProvider>
           <BrowserRouter>
@@ -54,6 +81,7 @@ export const App: React.FC = () => {
         </AuthProvider>
       </EffectsProvider>
     </QueryClientProvider>
+    </AppErrorBoundary>
   );
 };
 
